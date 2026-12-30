@@ -1,0 +1,6 @@
+{
+  "name": "Wallify",
+  "description": "A modern dark-themed wallpaper discovery app with curated categories, AMOLED collection, daily drops, random generator, favorites, download history, and Free/Pro member tiers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

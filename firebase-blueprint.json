@@ -1,0 +1,75 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Authenticated Wallify member profile, theme preference, and Free/Pro tier status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching the document ID." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "email": { "type": "string", "description": "User email address (private to owner)." },
+        "photoUrl": { "type": "string", "description": "Optional profile avatar URL." },
+        "tier": { "type": "string", "enum": ["FREE", "PRO"], "description": "Membership tier: FREE or PRO." },
+        "themeMode": { "type": "string", "enum": ["DARK", "LIGHT", "AMOLED"], "description": "Preferred UI appearance mode." },
+        "dailyDownloadsCount": { "type": "integer", "description": "Total number of wallpaper downloads recorded." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set on creation via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp updated via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "email", "tier", "themeMode", "dailyDownloadsCount", "createdAt", "updatedAt"]
+    },
+    "FavoriteWallpaper": {
+      "title": "Favorite Wallpaper",
+      "description": "Wallpaper saved to a user's persistent favorites collection.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "wallpaperId": { "type": "string", "description": "External or curated wallpaper ID." },
+        "title": { "type": "string", "description": "Display title of the wallpaper." },
+        "category": { "type": "string", "description": "Wallpaper category name." },
+        "thumbnailUrl": { "type": "string", "description": "Preview thumbnail image URL or drawable reference." },
+        "fullUrl": { "type": "string", "description": "Full-resolution image URL or drawable reference." },
+        "resolution": { "type": "string", "description": "Wallpaper pixel resolution string." },
+        "creator": { "type": "string", "description": "Photographer or artist credit." },
+        "premium": { "type": "boolean", "description": "Whether the wallpaper requires PRO membership." },
+        "amoled": { "type": "boolean", "description": "Whether the wallpaper is pure-black AMOLED friendly." },
+        "viewsCount": { "type": "integer", "description": "View count metadata." },
+        "likesCount": { "type": "integer", "description": "Likes/favorites metadata." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "wallpaperId", "title", "category", "thumbnailUrl", "fullUrl", "resolution", "creator", "premium", "amoled", "viewsCount", "likesCount", "createdAt"]
+    },
+    "DownloadRecord": {
+      "title": "Download Record",
+      "description": "History entry created when a user downloads or applies a wallpaper.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "wallpaperId": { "type": "string", "description": "External or curated wallpaper ID." },
+        "title": { "type": "string", "description": "Display title of the wallpaper." },
+        "category": { "type": "string", "description": "Wallpaper category name." },
+        "thumbnailUrl": { "type": "string", "description": "Preview thumbnail image URL or drawable reference." },
+        "fullUrl": { "type": "string", "description": "Full-resolution image URL or drawable reference." },
+        "resolution": { "type": "string", "description": "Wallpaper pixel resolution string." },
+        "creator": { "type": "string", "description": "Photographer or artist credit." },
+        "premium": { "type": "boolean", "description": "Whether the wallpaper requires PRO membership." },
+        "amoled": { "type": "boolean", "description": "Whether the wallpaper is pure-black AMOLED friendly." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "wallpaperId", "title", "category", "thumbnailUrl", "fullUrl", "resolution", "creator", "premium", "amoled", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user private profile document containing membership tier and preferences."
+    },
+    "/users/{userId}/favorites/{favoriteId}": {
+      "schema": { "$ref": "#/entities/FavoriteWallpaper" },
+      "description": "User's saved favorite wallpapers subcollection."
+    },
+    "/users/{userId}/downloads/{downloadId}": {
+      "schema": { "$ref": "#/entities/DownloadRecord" },
+      "description": "User's wallpaper download history subcollection."
+    }
+  }
+}

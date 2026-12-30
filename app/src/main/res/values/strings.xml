@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Wallify</string>
+    <string name="credit_name">Sajeel Haider</string>
+    <string name="credit_footer">Wallify v1.0 • Created by Sajeel Haider</string>
+    <string name="search_hint">Search wallpapers, nature, minimal…</string>
+    <string name="daily_drop_label">DAILY PICK</string>
+    <string name="amoled_collection_title">AMOLED Pure Black</string>
+    <string name="amoled_collection_subtitle">Battery-saving true #000 contrast art</string>
+    <string name="empty_favorites_title">No favorites yet</string>
+    <string name="empty_favorites_subtitle">Tap the heart on any wallpaper to save it to your cloud collection.</string>
+    <string name="empty_search_title">No wallpapers found</string>
+    <string name="empty_search_subtitle">Try a different keyword or clear your filters to explore more art.</string>
+    <string name="error_load_feed">Unable to load wallpapers. Check your connection and try again.</string>
+</resources>
